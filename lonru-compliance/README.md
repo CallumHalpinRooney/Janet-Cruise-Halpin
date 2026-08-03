@@ -34,8 +34,11 @@ settings. Nothing else is required.
 To click through the whole UI without setting up Supabase at all:
 
 ```bash
-DEMO_MODE=1 npm run dev
+npm run dev:demo
 ```
+
+(Works on Windows PowerShell too — `DEMO_MODE=1 npm run dev` is bash-only
+syntax and silently fails there, hence the script.)
 
 This bypasses auth, serves three fixture clients from `src/lib/demo/data.ts`
 (one high risk, one low risk, one part-finished draft), and turns every write
