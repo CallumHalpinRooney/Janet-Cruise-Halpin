@@ -1,10 +1,11 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import React from "react";
 import { createClient } from "@/lib/supabase/server";
+import { getAssessment } from "@/lib/data";
+import { isDemoMode } from "@/lib/demo/data";
 import { scoreAssessment } from "@/lib/scoring";
 import { ReportDocument } from "@/lib/pdf/ReportDocument";
 import { branding } from "@/config/branding";
-import type { Answers } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,33 +15,22 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return new Response("Unauthorized", { status: 401 });
+  if (!isDemoMode) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return new Response("Unauthorized", { status: 401 });
+  }
 
-  const { data } = await supabase
-    .from("assessments")
-    .select(
-      "id, answers, completed_at, clients(business_name, sector, contact_name), reports(closing_note, generated_at)",
-    )
-    .eq("id", id)
-    .single();
-
+  const data = await getAssessment(id);
   if (!data) return new Response("Not found", { status: 404 });
 
-  const client = data.clients as unknown as {
-    business_name: string;
-    sector: string | null;
-    contact_name: string | null;
-  } | null;
-  const report = (data.reports as unknown as
-    | { closing_note: string | null; generated_at: string }[]
-    | null)?.[0];
+  const client = data.client;
+  const report = data.report;
 
-  const result = scoreAssessment((data.answers ?? {}) as Answers);
+  const result = scoreAssessment(data.answers);
   const businessName = client?.business_name ?? "Assessment";
 
   const element = React.createElement(ReportDocument, {

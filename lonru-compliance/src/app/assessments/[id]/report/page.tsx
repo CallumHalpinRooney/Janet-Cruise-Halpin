@@ -4,9 +4,9 @@ import AppShell from "@/components/AppShell";
 import RiskBadge from "@/components/RiskBadge";
 import ClosingNoteEditor from "@/components/ClosingNoteEditor";
 import { branding } from "@/config/branding";
-import { createClient } from "@/lib/supabase/server";
+import { getAssessment } from "@/lib/data";
 import { scoreAssessment } from "@/lib/scoring";
-import type { Answers, ActionItem, ActionTier } from "@/lib/types";
+import type { ActionItem, ActionTier } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -34,28 +34,14 @@ export default async function ReportPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const supabase = await createClient();
-
-  const { data } = await supabase
-    .from("assessments")
-    .select(
-      "id, answers, completed_at, clients(business_name, sector, contact_name), reports(closing_note, generated_at)",
-    )
-    .eq("id", id)
-    .single();
+  const data = await getAssessment(id);
 
   if (!data) notFound();
 
-  const client = data.clients as unknown as {
-    business_name: string;
-    sector: string | null;
-    contact_name: string | null;
-  } | null;
-  const report = (data.reports as unknown as
-    | { closing_note: string | null; generated_at: string }[]
-    | null)?.[0];
+  const client = data.client;
+  const report = data.report;
 
-  const result = scoreAssessment((data.answers ?? {}) as Answers);
+  const result = scoreAssessment(data.answers);
   const closingNote = report?.closing_note ?? branding.defaultClosingNote;
   const generatedAt = report?.generated_at ?? data.completed_at;
 

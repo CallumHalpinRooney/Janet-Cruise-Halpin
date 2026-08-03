@@ -4,9 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { scoreAssessment } from "@/lib/scoring";
+import { isDemoMode } from "@/lib/demo/data";
 import type { Answers, AssessmentStatus } from "@/lib/types";
 
 export async function createClientAndAssessment(formData: FormData) {
+  if (isDemoMode) redirect("/");
   const supabase = await createClient();
 
   const businessName = String(formData.get("business_name") ?? "").trim();
@@ -39,6 +41,7 @@ export async function createClientAndAssessment(formData: FormData) {
 }
 
 export async function saveAnswers(assessmentId: string, answers: Answers) {
+  if (isDemoMode) return;
   const supabase = await createClient();
   const { error } = await supabase
     .from("assessments")
@@ -48,6 +51,7 @@ export async function saveAnswers(assessmentId: string, answers: Answers) {
 }
 
 export async function completeAssessment(assessmentId: string) {
+  if (isDemoMode) redirect(`/assessments/${assessmentId}/report`);
   const supabase = await createClient();
 
   const { data: assessment, error: readError } = await supabase
@@ -85,6 +89,7 @@ export async function updateStatus(
   assessmentId: string,
   status: AssessmentStatus,
 ) {
+  if (isDemoMode) return;
   const supabase = await createClient();
   const { error } = await supabase
     .from("assessments")
@@ -96,6 +101,7 @@ export async function updateStatus(
 }
 
 export async function saveClosingNote(assessmentId: string, note: string) {
+  if (isDemoMode) return;
   const supabase = await createClient();
   const { error } = await supabase
     .from("reports")

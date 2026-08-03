@@ -132,8 +132,8 @@ export default function QuestionnaireForm({
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[240px_1fr]">
-        <nav className="lg:sticky lg:top-6 lg:self-start">
-          <ol className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+        <nav className="min-w-0 lg:sticky lg:top-6 lg:self-start">
+          <ol className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
             {questionnaire.categories.map((c, i) => {
               const t = totals.perCategory[i];
               const complete = t.done === t.total;
@@ -160,7 +160,7 @@ export default function QuestionnaireForm({
           </ol>
         </nav>
 
-        <section className="rounded-lg border border-black/10 bg-white p-6">
+        <section className="min-w-0 rounded-lg border border-black/10 bg-white p-4 sm:p-6">
           <h2 className="text-lg font-semibold text-brand">{category.title}</h2>
           <p className="mt-1 text-sm text-muted">{category.blurb}</p>
 

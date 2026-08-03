@@ -29,6 +29,20 @@ settings. Nothing else is required.
 5. **Dashboard** lists every assessment with its score, risk rating and status
    (Draft / Completed / Report Sent / Follow-up Booked), editable inline.
 
+## Demo mode
+
+To click through the whole UI without setting up Supabase at all:
+
+```bash
+DEMO_MODE=1 npm run dev
+```
+
+This bypasses auth, serves three fixture clients from `src/lib/demo/data.ts`
+(one high risk, one low risk, one part-finished draft), and turns every write
+into a no-op, so nothing you click can corrupt anything. A "Demo data" badge
+sits in the header so a demo screen is never mistaken for real client data.
+Leave `DEMO_MODE` unset and the app talks to Supabase as normal.
+
 ## Editing the questionnaire
 
 `src/config/questionnaire.ts` is the single source of truth — add, remove or

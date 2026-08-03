@@ -2,19 +2,10 @@ import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import RiskBadge from "@/components/RiskBadge";
 import StatusSelect from "@/components/StatusSelect";
-import { createClient } from "@/lib/supabase/server";
-import type { AssessmentStatus, RiskRating } from "@/lib/types";
+import { listAssessments } from "@/lib/data";
+import type { RiskRating } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-interface Row {
-  id: string;
-  status: AssessmentStatus;
-  created_at: string;
-  completed_at: string | null;
-  clients: { business_name: string; sector: string | null } | null;
-  reports: { overall_score: number }[];
-}
 
 function ratingFor(score: number): RiskRating {
   if (score >= 80) return "Low";
@@ -23,15 +14,7 @@ function ratingFor(score: number): RiskRating {
 }
 
 export default async function DashboardPage() {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("assessments")
-    .select(
-      "id, status, created_at, completed_at, clients(business_name, sector), reports(overall_score)",
-    )
-    .order("created_at", { ascending: false });
-
-  const rows = (data ?? []) as unknown as Row[];
+  const { rows, error } = await listAssessments();
 
   return (
     <AppShell>
@@ -52,7 +35,7 @@ export default async function DashboardPage() {
 
       {error && (
         <p className="mt-6 rounded bg-risk-high/10 px-4 py-3 text-sm text-risk-high">
-          Could not load assessments: {error.message}
+          Could not load assessments: {error}
         </p>
       )}
 
@@ -77,55 +60,48 @@ export default async function DashboardPage() {
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
-                const score = row.reports?.[0]?.overall_score ?? null;
-                return (
-                  <tr key={row.id} className="border-t border-black/5">
-                    <td className="px-4 py-3 font-medium">
-                      {row.clients?.business_name ?? "Unknown"}
-                    </td>
-                    <td className="px-4 py-3 text-muted">
-                      {row.clients?.sector ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-muted">
-                      {new Date(row.created_at).toLocaleDateString("en-IE")}
-                    </td>
-                    <td className="px-4 py-3">
-                      {score === null ? "—" : `${score}%`}
-                    </td>
-                    <td className="px-4 py-3">
-                      {score === null ? (
-                        <span className="text-muted">—</span>
-                      ) : (
-                        <RiskBadge rating={ratingFor(score)} />
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusSelect
-                        assessmentId={row.id}
-                        status={row.status}
-                        disabled={score === null}
-                      />
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
+              {rows.map((row) => (
+                <tr key={row.id} className="border-t border-black/5">
+                  <td className="px-4 py-3 font-medium">{row.businessName}</td>
+                  <td className="px-4 py-3 text-muted">{row.sector ?? "—"}</td>
+                  <td className="px-4 py-3 text-muted">
+                    {new Date(row.created_at).toLocaleDateString("en-IE")}
+                  </td>
+                  <td className="px-4 py-3">
+                    {row.overallScore === null ? "—" : `${row.overallScore}%`}
+                  </td>
+                  <td className="px-4 py-3">
+                    {row.overallScore === null ? (
+                      <span className="text-muted">—</span>
+                    ) : (
+                      <RiskBadge rating={ratingFor(row.overallScore)} />
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusSelect
+                      assessmentId={row.id}
+                      status={row.status}
+                      disabled={row.overallScore === null}
+                    />
+                  </td>
+                  <td className="px-4 py-3 text-right whitespace-nowrap">
+                    <Link
+                      href={`/assessments/${row.id}`}
+                      className="text-brand underline underline-offset-2"
+                    >
+                      Edit
+                    </Link>
+                    {row.overallScore !== null && (
                       <Link
-                        href={`/assessments/${row.id}`}
-                        className="text-brand underline underline-offset-2"
+                        href={`/assessments/${row.id}/report`}
+                        className="ml-3 text-brand underline underline-offset-2"
                       >
-                        Edit
+                        Report
                       </Link>
-                      {score !== null && (
-                        <Link
-                          href={`/assessments/${row.id}/report`}
-                          className="ml-3 text-brand underline underline-offset-2"
-                        >
-                          Report
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
+                    )}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

@@ -16,6 +16,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm">
+            {process.env.DEMO_MODE === "1" && (
+              <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-ink">
+                Demo data
+              </span>
+            )}
             <Link href="/" className="hover:text-accent">
               Dashboard
             </Link>

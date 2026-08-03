@@ -2,6 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export default async function proxy(request: NextRequest) {
+  // DEMO_MODE runs the UI off fixtures with no Supabase project behind it,
+  // so there is no session to check.
+  if (process.env.DEMO_MODE === "1") return NextResponse.next({ request });
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
