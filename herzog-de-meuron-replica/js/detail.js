@@ -14,6 +14,13 @@
   try { store = JSON.parse(view.getAttribute('data-details') || '{}') || {}; } catch (e) { store = {}; }
   view.removeAttribute('data-details');
 
+  /* Snapshot the HTML defaults per field so a fresh card falls back to the
+     placeholder text instead of blank. */
+  var HTML_DEFAULTS = {};
+  view.querySelectorAll('[data-detail-field]').forEach(function (el) {
+    HTML_DEFAULTS[el.getAttribute('data-detail-field')] = el.textContent;
+  });
+
   var DEFAULTS = {
     kicker: 'Project',
     title: 'Project Title Placeholder',
@@ -81,7 +88,7 @@
         if (f === 'title') { var t = card.querySelector('.card_title'); v = t && t.textContent; }
         if (f === 'kicker') { var k = card.querySelector('.card_kicker'); v = k && k.textContent; }
       }
-      el.textContent = (v == null) ? (DEFAULTS[f] || '') : v;
+      el.textContent = (v == null) ? (HTML_DEFAULTS[f] != null ? HTML_DEFAULTS[f] : (DEFAULTS[f] || '')) : v;
     });
     var media = window.__replicaEditorMedia;
     view.querySelectorAll('[data-detail-slot]').forEach(function (box) {

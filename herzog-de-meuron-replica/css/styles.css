@@ -457,7 +457,24 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
   font-weight: 700;
 }
 .project-detail_subtitle { color: var(--color-gray); }
-.project-detail_text { max-width: 900px; margin: var(--double-gap) auto; }
+.project-detail_section { max-width: 900px; margin: calc(var(--double-gap) * 1.5) auto 0; }
+.project-detail_section_heading {
+  font-size: var(--size-h1);
+  line-height: 1.35;
+  font-weight: 700;
+  margin-bottom: var(--gap);
+  text-align: center;
+}
+.project-detail_gallery_section {
+  margin-top: calc(var(--double-gap) * 1.5);
+}
+.project-detail_section_heading--above-mosaic {
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--double-gap);
+}
+.project-detail_text { max-width: 900px; margin: 0 auto; }
 .project-detail_text p + p { margin-top: 1em; }
 .project-detail_intro { font-size: var(--size-h1); line-height: 1.5; }
 .project-detail_gallery {

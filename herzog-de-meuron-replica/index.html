@@ -146,28 +146,49 @@
           </div>
         </div>
       </figure>
-      <div class="project-detail_text">
-        <p class="project-detail_intro" data-detail-field="intro">Intro paragraph placeholder &mdash; a short standfirst describing the project in one or two sentences.</p>
-        <p data-detail-field="body1">Body text placeholder. Replace this with a paragraph about the project: the brief, the site, the design approach and the materials. This copy is here to hold the layout at the correct measure and rhythm.</p>
-        <p data-detail-field="body2">Second body paragraph placeholder. More detail about the process, the collaborators and the outcome can live here. Click any of this text in Edit mode to replace it.</p>
-      </div>
-      <div class="project-detail_gallery">
-        <figure class="media-box media-box--cover" data-detail-slot="g1" style="--aspect-ratio: 0.75">
-          <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; gallery A (portrait)</span></div></div>
-        </figure>
-        <figure class="media-box media-box--cover" data-detail-slot="g2" style="--aspect-ratio: 2">
-          <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; gallery B (wide)</span></div></div>
-        </figure>
-        <figure class="media-box media-box--cover" data-detail-slot="g3" style="--aspect-ratio: 1.3333">
-          <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; gallery C (4:3)</span></div></div>
-        </figure>
-        <figure class="media-box media-box--cover" data-detail-slot="g4" style="--aspect-ratio: 0.8">
-          <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; gallery D (portrait)</span></div></div>
-        </figure>
-        <figure class="media-box media-box--cover" data-detail-slot="g5" style="--aspect-ratio: 1.3333">
-          <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; gallery E (4:3)</span></div></div>
-        </figure>
-      </div>
+      <!-- Section 1: The plan -->
+      <section class="project-detail_section" aria-labelledby="s-plan">
+        <h3 class="project-detail_section_heading" id="s-plan" data-detail-field="plan_heading">The Plan</h3>
+        <div class="project-detail_text">
+          <p class="project-detail_intro" data-detail-field="intro">Intro paragraph placeholder &mdash; a short standfirst describing the brief, the site and the ambition of the project.</p>
+          <p data-detail-field="plan1">First plan paragraph placeholder. Describe the brief, the constraints, and the design intent here. Click any of this text in Edit mode to replace it.</p>
+          <p data-detail-field="plan2">Second plan paragraph placeholder. Describe the concept, the massing decisions or the site strategy.</p>
+        </div>
+      </section>
+
+      <!-- Section 2: Architect drawings — full-bleed mosaic -->
+      <section class="project-detail_gallery_section" aria-labelledby="s-drawings">
+        <h3 class="project-detail_section_heading project-detail_section_heading--above-mosaic" id="s-drawings" data-detail-field="drawings_heading">Architect Drawings</h3>
+        <div class="project-detail_gallery" data-gallery="drawings">
+          <figure class="media-box media-box--cover" data-detail-slot="d1"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; A (site plan)</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="d2"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; B (elevation)</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="d3"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; C (section)</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="d4"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; D (plan)</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="d5"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; E (detail)</span></div></div></figure>
+        </div>
+      </section>
+
+      <!-- Section 3: The write-up -->
+      <section class="project-detail_section" aria-labelledby="s-write">
+        <h3 class="project-detail_section_heading" id="s-write" data-detail-field="write_heading">The Project</h3>
+        <div class="project-detail_text">
+          <p data-detail-field="body1">Body text placeholder. Write about the built project here: the materials, the craft, the way people move through it, and how it landed with the client.</p>
+          <p data-detail-field="body2">Second body paragraph placeholder. Talk about the collaborators, the trades and the moments in construction that mattered.</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Project photographs — full-bleed mosaic -->
+      <section class="project-detail_gallery_section" aria-labelledby="s-photos">
+        <h3 class="project-detail_section_heading project-detail_section_heading--above-mosaic" id="s-photos" data-detail-field="photos_heading">Photographs</h3>
+        <div class="project-detail_gallery" data-gallery="photos">
+          <figure class="media-box media-box--cover" data-detail-slot="g1"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; A</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="g2"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; B</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="g3"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; C</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="g4"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; D</span></div></div></figure>
+          <figure class="media-box media-box--cover" data-detail-slot="g5"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">IMAGE PLACEHOLDER &mdash; E</span></div></div></figure>
+        </div>
+      </section>
+
       <dl class="project-detail_facts">
         <div><dt data-detail-field="f1l">Client</dt><dd data-detail-field="f1v">Client name placeholder</dd></div>
         <div><dt data-detail-field="f2l">Status</dt><dd data-detail-field="f2v">Status placeholder</dd></div>
