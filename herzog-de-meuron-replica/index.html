@@ -159,14 +159,24 @@
       <!-- Section 2: Architect drawings — full-bleed mosaic -->
       <section class="project-detail_gallery_section" aria-labelledby="s-drawings">
         <h3 class="project-detail_section_heading project-detail_section_heading--above-mosaic" id="s-drawings" data-detail-field="drawings_heading">Architect Drawings</h3>
-        <div class="project-detail_gallery" data-gallery="drawings">
-          <figure class="media-box media-box--cover" data-detail-slot="d1"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; A (site plan)</span></div></div></figure>
-          <figure class="media-box media-box--cover" data-detail-slot="d2"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; B (elevation)</span></div></div></figure>
-          <figure class="media-box media-box--cover" data-detail-slot="d3"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; C (section)</span></div></div></figure>
-          <figure class="media-box media-box--cover" data-detail-slot="d4"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; D (plan)</span></div></div></figure>
-          <figure class="media-box media-box--cover" data-detail-slot="d5"><div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER &mdash; E (detail)</span></div></div></figure>
-        </div>
-      </section>
+        <div class="project-detail_gallery project-detail_gallery--drawings" data-gallery="drawings">
+          <div class="drawings-row">
+            <figure class="media-box media-box--contain" data-detail-slot="d1" data-shape="portrait">
+              <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER — SITE PLAN (portrait ~4:5)</span></div></div>
+            </figure>
+            <figure class="media-box media-box--contain" data-detail-slot="d2" data-shape="landscape">
+              <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER — ELEVATION (landscape ~3:2)</span></div></div>
+            </figure>
+          </div>
+          <div class="drawings-row">
+            <figure class="media-box media-box--contain" data-detail-slot="d3" data-shape="landscape">
+              <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER — SECTION (landscape ~3:2)</span></div></div>
+            </figure>
+            <figure class="media-box media-box--contain" data-detail-slot="d4" data-shape="portrait">
+              <div class="media-box_frame"><div class="media-box_media media-box_media--primary"><span class="ph-label">DRAWING PLACEHOLDER — ROOF PLAN (portrait ~4:5)</span></div></div>
+            </figure>
+          </div>
+        </div></section>
 
       <!-- Section 3: The write-up -->
       <section class="project-detail_section" aria-labelledby="s-write">

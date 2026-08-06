@@ -313,6 +313,13 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
 .media-box.is-loaded .media-box_media--primary { opacity: 1; }
 .media-box_media--secondary { display: none; background: #d6d6d6; }
 
+/* contain-fit: show the whole image, never crop (used for architect drawings)  */
+.media-box--contain .editor-img { object-fit: contain; }
+.media-box--contain .media-box_frame { background: #f2f0ec; }  /* warm paper tint that blends with typical drawing sheets */
+.media-box--contain .media-box_frame::before { display: none; }
+.media-box--contain:not(.img-set) .media-box_frame { min-height: 220px; }
+.media-box--contain .ph-label { color: #999; }
+
 /* cover-fit: fill the cell, crop as needed (used by the full-bleed gallery) */
 .media-box--cover .editor-img { object-fit: cover; }
 .media-box--cover .media-box_frame { background: var(--color); }
@@ -601,3 +608,47 @@ body.edit-mode .editor-remove-img { display: block; }
 /* --- main --------------------------------------------------------------- */
 
 .site-main { margin-bottom: var(--double-gap); }
+
+
+/* --- drawings mosaic (2 portrait + 2 landscape tiles, no crop) ---------- */
+.project-detail_gallery--drawings {
+  /* override the default mosaic grid: this one uses flex rows instead */
+  display: block;
+  grid-template-columns: none;
+  grid-auto-rows: auto;
+}
+.project-detail_gallery--drawings .drawings-row {
+  display: flex;
+  align-items: stretch;
+}
+.project-detail_gallery--drawings .media-box {
+  min-width: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
+}
+/* flex ratios match aspect ratios so both tiles in a row settle at the same
+   height: portrait 4/5 = 0.8, landscape 3/2 = 1.5 */
+.project-detail_gallery--drawings .media-box[data-shape="portrait"] {
+  flex: 0.8 0.8 0;
+  aspect-ratio: 4 / 5;
+}
+.project-detail_gallery--drawings .media-box[data-shape="landscape"] {
+  flex: 1.5 1.5 0;
+  aspect-ratio: 3 / 2;
+}
+.project-detail_gallery--drawings .media-box_frame::before { display: none; }
+.project-detail_gallery--drawings .media-box_frame {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+.project-detail_gallery--drawings .media-box_media {
+  position: absolute; inset: 0; transform: none;
+  display: flex; align-items: center; justify-content: center;
+}
+@media (max-width: 666px) {
+  /* mobile: stack every drawing full-width, each keeps its own aspect ratio */
+  .project-detail_gallery--drawings .drawings-row { flex-direction: column; }
+  .project-detail_gallery--drawings .media-box { flex: 0 0 auto; width: 100%; }
+}
