@@ -315,7 +315,7 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
 
 /* contain-fit: show the whole image, never crop (used for architect drawings)  */
 .media-box--contain .editor-img { object-fit: contain; }
-.media-box--contain .media-box_frame { background: #f2f0ec; }  /* warm paper tint that blends with typical drawing sheets */
+.media-box--contain .media-box_frame { background: transparent; }
 .media-box--contain .media-box_frame::before { display: none; }
 .media-box--contain:not(.img-set) .media-box_frame { min-height: 220px; }
 .media-box--contain .ph-label { color: #999; }
