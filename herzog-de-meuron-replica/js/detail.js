@@ -105,7 +105,10 @@
         box.setAttribute('style', st + '--tile-aspect: ' + ar + ';');
       }
       if (!media) return;
-      if (src) media.set(box, src);
+      if (src) {
+        if (src.indexOf && src.indexOf('data:video/') === 0 && window.__replicaEditorVideo) window.__replicaEditorVideo.set(box, src);
+        else media.set(box, src);
+      }
       else media.clear(box);
     });
     var title = view.querySelector('[data-detail-field="title"]');

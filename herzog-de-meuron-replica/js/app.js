@@ -93,6 +93,7 @@
   /* --------------------------- custom cursor ---------------------------- */
 
   var cursor = document.querySelector('.custom-cursor');
+  if (!cursor) return;  /* custom cursor removed */
   var cursorX = 0, cursorY = 0, raf = null;
 
   function moveCursor(e) {

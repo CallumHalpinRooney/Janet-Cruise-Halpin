@@ -52,6 +52,7 @@
   });
 
   window.__replicaEditorMedia = { set: setBoxImage, clear: clearBoxImage };
+  window.__replicaEditorVideo = { set: function (b, s) { setBoxVideo(b, s); } };
 
   /* While editing, links must not navigate (or jump to top via href="#"). */
   document.addEventListener('click', function (e) {
@@ -85,6 +86,8 @@
   function clearBoxImage(box) {
     var img = box.querySelector('.editor-img');
     if (img) img.remove();
+    var vid = box.querySelector('.editor-video');
+    if (vid) vid.remove();
     var btn = box.querySelector('.editor-remove-img');
     if (btn) btn.remove();
     box.classList.remove('img-set');
@@ -94,6 +97,8 @@
   function fileToDataURI(file, cb) {
     var reader = new FileReader();
     reader.onload = function () {
+      // videos: keep raw data URI (no canvas re-encode possible for video)
+      if ((file.type || '').indexOf('video/') === 0) return cb(reader.result);
       if (file.size < 300 * 1024) return cb(reader.result);
       var im = new Image();
       im.onload = function () {
@@ -131,23 +136,61 @@
     }
   });
 
+  function setBoxVideo(box, src) {
+    var primary = box.querySelector('.media-box_media--primary');
+    if (!primary) return;
+    box.querySelectorAll('.editor-img').forEach(function (n) { n.remove(); });
+    var vid = box.querySelector('video.editor-video');
+    if (!vid) {
+      vid = document.createElement('video');
+      vid.className = 'editor-video';
+      vid.autoplay = true; vid.muted = true; vid.loop = true; vid.playsInline = true;
+      vid.setAttribute('playsinline', '');
+      primary.appendChild(vid);
+    }
+    vid.src = src;
+    box.classList.add('img-set');
+    if (!box.querySelector('.editor-remove-img')) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'editor-remove-img';
+      btn.setAttribute('aria-label', 'Remove'); btn.textContent = '\u00d7';
+      box.querySelector('.media-box_frame').appendChild(btn);
+    }
+  }
+
   fileInput.addEventListener('change', function () {
     var file = fileInput.files && fileInput.files[0];
     if (!file || !currentBox) return;
+    var isVideo = (file.type || '').indexOf('video/') === 0;
+
     fileToDataURI(file, function (src) {
-      setBoxImage(currentBox, src);
-      // auto-detect image aspect for tiles that track --tile-aspect (photos mosaic)
-      var box = currentBox;
-      if (box.hasAttribute('style') && /--tile-aspect/.test(box.getAttribute('style') || '')) {
-        var probe = new Image();
-        probe.onload = function () {
-          var ar = (probe.naturalWidth / probe.naturalHeight) || 1;
-          var style = box.getAttribute('style') || '';
-          style = style.replace(/--tile-aspect:\s*[^;]+;?/, '');
-          box.setAttribute('style', style + '--tile-aspect: ' + ar.toFixed(4) + ';');
-          if (window.__replicaDetail) window.__replicaDetail.noteAspect(box, ar);
+      if (isVideo) {
+        setBoxVideo(currentBox, src);
+        // auto-detect video aspect
+        var box = currentBox;
+        var probe = document.createElement('video');
+        probe.onloadedmetadata = function () {
+          var ar = (probe.videoWidth / probe.videoHeight) || 1;
+          if (box.hasAttribute('style') && /--tile-aspect/.test(box.getAttribute('style') || '')) {
+            var style = (box.getAttribute('style') || '').replace(/--tile-aspect:\s*[^;]+;?/, '');
+            box.setAttribute('style', style + '--tile-aspect: ' + ar.toFixed(4) + ';');
+            if (window.__replicaDetail) window.__replicaDetail.noteAspect(box, ar);
+          }
         };
         probe.src = src;
+      } else {
+        setBoxImage(currentBox, src);
+        var box2 = currentBox;
+        if (box2.hasAttribute('style') && /--tile-aspect/.test(box2.getAttribute('style') || '')) {
+          var probe2 = new Image();
+          probe2.onload = function () {
+            var ar2 = (probe2.naturalWidth / probe2.naturalHeight) || 1;
+            var style2 = (box2.getAttribute('style') || '').replace(/--tile-aspect:\s*[^;]+;?/, '');
+            box2.setAttribute('style', style2 + '--tile-aspect: ' + ar2.toFixed(4) + ';');
+            if (window.__replicaDetail) window.__replicaDetail.noteAspect(box2, ar2);
+          };
+          probe2.src = src;
+        }
       }
       if (window.__replicaDetail) window.__replicaDetail.noteImage(currentBox, src);
       fileInput.value = '';
@@ -195,8 +238,10 @@
     var boxes = contentBoxes();
     boxes.forEach(function (box, i) {
       var src = state.images && state.images[i];
-      if (src) setBoxImage(box, src);
-      else if (box.classList.contains('img-set')) clearBoxImage(box);
+      if (src) {
+        if (src.indexOf('data:video/') === 0) setBoxVideo(box, src);
+        else setBoxImage(box, src);
+      } else if (box.classList.contains('img-set')) clearBoxImage(box);
     });
     if (state.details && window.__replicaDetail) window.__replicaDetail.set(state.details);
   }
