@@ -652,3 +652,48 @@ body.edit-mode .editor-remove-img { display: block; }
   .project-detail_gallery--drawings .drawings-row { flex-direction: column; }
   .project-detail_gallery--drawings .media-box { flex: 0 0 auto; width: 100%; }
 }
+
+
+/* --- photos mosaic (per-tile aspect ratio, all portraits fit perfectly) - */
+.project-detail_gallery--photos {
+  display: block;
+  grid-template-columns: none;
+  grid-auto-rows: auto;
+}
+.project-detail_gallery--photos .photos-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.project-detail_gallery--photos .media-box {
+  min-width: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
+  /* flex-grow tracks tile aspect so tiles in a row settle at the same
+     height and their widths are proportional to their aspects, meaning
+     the whole row fills 100vw with no crops when each tile's --tile-aspect
+     matches its image's aspect. */
+  flex: var(--tile-aspect, 1) var(--tile-aspect, 1) 0;
+  aspect-ratio: var(--tile-aspect, 1) / 1;
+}
+/* undo the .media-box--cover .nth-child spans coming from the drawings mosaic */
+.project-detail_gallery--photos .media-box:nth-child(n) {
+  grid-column: unset;
+  grid-row: unset;
+}
+.project-detail_gallery--photos .media-box_frame::before { display: none; }
+.project-detail_gallery--photos .media-box_frame {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+.project-detail_gallery--photos .media-box_media {
+  position: absolute; inset: 0; transform: none;
+  display: flex; align-items: center; justify-content: center;
+}
+@media (max-width: 666px) {
+  /* mobile: stack every photo full-width, keeping its aspect */
+  .project-detail_gallery--photos .photos-row { flex-direction: column; }
+  .project-detail_gallery--photos .media-box { flex: 0 0 auto; width: 100%; }
+}

@@ -136,6 +136,19 @@
     if (!file || !currentBox) return;
     fileToDataURI(file, function (src) {
       setBoxImage(currentBox, src);
+      // auto-detect image aspect for tiles that track --tile-aspect (photos mosaic)
+      var box = currentBox;
+      if (box.hasAttribute('style') && /--tile-aspect/.test(box.getAttribute('style') || '')) {
+        var probe = new Image();
+        probe.onload = function () {
+          var ar = (probe.naturalWidth / probe.naturalHeight) || 1;
+          var style = box.getAttribute('style') || '';
+          style = style.replace(/--tile-aspect:\s*[^;]+;?/, '');
+          box.setAttribute('style', style + '--tile-aspect: ' + ar.toFixed(4) + ';');
+          if (window.__replicaDetail) window.__replicaDetail.noteAspect(box, ar);
+        };
+        probe.src = src;
+      }
       if (window.__replicaDetail) window.__replicaDetail.noteImage(currentBox, src);
       fileInput.value = '';
     });

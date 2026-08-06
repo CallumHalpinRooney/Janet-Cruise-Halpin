@@ -36,9 +36,10 @@
   };
 
   function rec(id) {
-    if (!store[id]) store[id] = { fields: {}, images: {} };
+    if (!store[id]) store[id] = { fields: {}, images: {}, aspects: {} };
     if (!store[id].fields) store[id].fields = {};
     if (!store[id].images) store[id].images = {};
+    if (!store[id].aspects) store[id].aspects = {};
     return store[id];
   }
 
@@ -98,6 +99,11 @@
         var cardImg = card.querySelector('.editor-img');
         if (cardImg) src = cardImg.src;
       }
+      var ar = d.aspects[slot];
+      if (ar && /--tile-aspect/.test(box.getAttribute('style') || '')) {
+        var st = (box.getAttribute('style') || '').replace(/--tile-aspect:\s*[^;]+;?/, '');
+        box.setAttribute('style', st + '--tile-aspect: ' + ar + ';');
+      }
       if (!media) return;
       if (src) media.set(box, src);
       else media.clear(box);
@@ -150,7 +156,12 @@
       var slot = box.getAttribute('data-detail-slot');
       if (!slot || !currentId) return;
       if (src) rec(currentId).images[slot] = src;
-      else delete rec(currentId).images[slot];
+      else { delete rec(currentId).images[slot]; delete rec(currentId).aspects[slot]; }
+    },
+    noteAspect: function (box, ar) {
+      var slot = box.getAttribute('data-detail-slot');
+      if (!slot || !currentId) return;
+      rec(currentId).aspects[slot] = Number(ar).toFixed(4);
     },
     isDetailBox: function (box) { return !!box.closest('#project-detail'); },
   };
