@@ -35,6 +35,42 @@
     return store[id];
   }
 
+  function populateMore(currentCardId) {
+    var grid = document.getElementById('more-projects-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    var cards = [].slice.call(document.querySelectorAll('[data-card-id]'))
+      .filter(function (c) { return c.getAttribute('data-card-id') !== currentCardId && !c.closest('#project-detail'); });
+    cards.forEach(function (card) {
+      var cid = card.getAttribute('data-card-id');
+      var kicker = (card.querySelector('.card_kicker') || {}).textContent || 'Project';
+      var title = (card.querySelector('.card_title') || card.querySelector('.topic-circle span') || {}).textContent || '';
+      var origFig = card.querySelector('figure.media-box');
+      var ratio = 1.3333;
+      if (origFig) {
+        var m = (origFig.getAttribute('style') || '').match(/--aspect-ratio:\s*([\d.]+)/);
+        if (m) ratio = parseFloat(m[1]);
+      }
+      var img = card.querySelector('.editor-img');
+      var article = document.createElement('article');
+      article.className = 'more-project';
+      article.innerHTML =
+        '<a class="feed_card_link no-underline" href="#project/' + cid + '" data-card-id="' + cid + '">' +
+        '<figure class="media-box" style="--aspect-ratio: ' + ratio + '">' +
+        '<div class="media-box_frame">' +
+        '<div class="media-box_media media-box_media--primary">' +
+        (img ? '<img class="editor-img" alt="" src="' + img.src + '">' :
+               '<span class="ph-label">IMAGE PLACEHOLDER</span>') +
+        '</div></div></figure>' +
+        '<div class="card_text">' +
+        '<p class="card_kicker">' + kicker + '</p>' +
+        '<div class="card_title">' + title + '</div>' +
+        '</div></a>';
+      if (img) article.querySelector('.media-box').classList.add('is-loaded', 'img-set');
+      grid.appendChild(article);
+    });
+  }
+
   function populate(id) {
     var card = document.querySelector('[data-card-id="' + id + '"]');
     var d = rec(id);
@@ -66,6 +102,7 @@
   function open(id) {
     currentId = id;
     populate(id);
+    populateMore(id);
     document.querySelectorAll('.site-main > .module').forEach(function (m) {
       if (m !== view) m.hidden = true;
     });

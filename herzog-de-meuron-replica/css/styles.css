@@ -169,6 +169,7 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
   padding: 0 var(--gap);
   margin-bottom: var(--double-gap);
 }
+.module-large-teasers { margin-top: var(--double-gap); }
 
 /* --- chip navigation --------------------------------------------------- */
 
@@ -473,6 +474,25 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
   border-top: var(--border-width) solid var(--transparent-low);
 }
 .project-detail_facts dt { color: var(--color-gray); }
+
+.project-detail_more { margin: calc(var(--double-gap) * 1.5) 0 0; }
+.project-detail_more_heading {
+  font-size: var(--size-h1);
+  line-height: 1.35;
+  text-align: center;
+  margin-bottom: var(--double-gap);
+}
+.project-detail_more_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--double-gap) var(--gap);
+  align-items: start;
+}
+@media (min-width: 667px) {
+  .project-detail_more_grid { grid-template-columns: repeat(3, 1fr); }
+}
+.more-project { margin: 0; }
+.project-detail_more_grid .media-box { margin: 0; width: 100%; }
 
 /* --- inline editor (replica-only addition) ------------------------------ */
 

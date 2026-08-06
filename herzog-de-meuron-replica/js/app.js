@@ -3,60 +3,7 @@
 (function () {
   'use strict';
 
-  /* ---------------- feed data (all placeholder content) ---------------- */
-
-  var KICKERS = ['News', 'Project', 'Monograph', 'News', 'Project'];
-  var RATIOS = [1.3333, 1, 0.75, 0.6668];
-  var feedCount = 0;
-
-  function feedCard(i) {
-    var li = document.createElement('li');
-    li.className = 'feed_item';
-
-    // one circular topic tile mid-feed, like the original
-    if (i === 18) {
-      li.innerHTML =
-        '<a class="feed_card_link no-underline" href="#project/c' + i + '" data-card-id="c' + i + '">' +
-        '<div class="topic-circle"><span data-edit>Topic Title</span></div>' +
-        '<div class="card_text"><p class="card_kicker" data-edit>Topic</p></div>' +
-        '</a>';
-      return li;
-    }
-
-    var ratio = RATIOS[i % RATIOS.length];
-    var kicker = KICKERS[i % KICKERS.length];
-    var n = String(i + 1).padStart(2, '0');
-    var dims = ratio >= 1 ? '1000×' + Math.round(1000 / ratio)
-                          : Math.round(1000 * ratio) + '×1000';
-    // portraits get a ~square normalized frame, like the original feed grid
-    var frame = ratio < 1 ? ' media-box--contain" style="--frame-ratio: 1; ' : '" style="';
-    li.innerHTML =
-      '<a class="feed_card_link no-underline" href="#project/c' + i + '" data-card-id="c' + i + '">' +
-      '<figure class="media-box' + frame + '--aspect-ratio: ' + ratio + '">' +
-      '<div class="media-box_frame">' +
-      '<div class="media-box_media media-box_media--primary">' +
-      '<span class="ph-label">IMAGE PLACEHOLDER — feed-card-' + n + ' ' + dims + ' (' + ratio + ')</span></div>' +
-      '<div class="media-box_media media-box_media--secondary">' +
-      '<span class="ph-label">IMAGE PLACEHOLDER — feed-card-' + n + '-hover</span></div>' +
-      '</div></figure>' +
-      '<div class="card_text">' +
-      '<p class="card_kicker" data-edit>' + kicker + '</p>' +
-      '<div class="card_title" data-edit>' + (kicker === 'Project' ? '000 ' : '') +
-      'Placeholder Title ' + n + (i % 3 === 0 ? ' With a Second Line of Text' : '') + '</div>' +
-      '</div></a>';
-    return li;
-  }
-
-  var feed = document.getElementById('feed');
-
-  function appendBatch(size) {
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < size; i++) frag.appendChild(feedCard(feedCount++));
-    feed.appendChild(frag);
-    observeMedia();
-  }
-
-  /* ------------------- lazy fade-in (250ms ease-out) -------------------- */
+  /* ---------------- media lazy fade-in only (feed removed) ------------- */
 
   var mediaObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -72,33 +19,8 @@
       mediaObserver.observe(el);
     });
   }
-
-  /* ------------------------ infinite feed scroll ------------------------ */
-
-  var MAX_BATCHES = 3;
-  var batches = 0;
-  // a page exported by the inline editor ships with its feed already in the DOM
-  if (feed.hasAttribute('data-prebuilt') || feed.children.length) {
-    batches = MAX_BATCHES;
-    feedCount = feed.children.length;
-    observeMedia();
-  } else {
-    appendBatch(40);
-    batches++;
-  }
-
-  // used by the shared-editing sync (editor.js) to align feed length
-  window.__replicaFeed = { append: appendBatch };
-
-  var sentinel = document.querySelector('.feed_sentinel');
-  var feedObserver = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting && batches < MAX_BATCHES) {
-      appendBatch(20);
-      batches++;
-      if (batches >= MAX_BATCHES) feedObserver.disconnect();
-    }
-  }, { rootMargin: '600px' });
-  feedObserver.observe(sentinel);
+  observeMedia();
+  window.__replicaFeed = { append: function () {} };  /* no-op for legacy sync payloads */
 
   /* -------------------------- word reveal ------------------------------- */
   /* Split into .word spans, fade in with random-order stagger:
@@ -166,33 +88,7 @@
   });
   modal.querySelector('.navigation_modal_backdrop').addEventListener('click', closeMenu);
 
-  /* --------------------------- chip expander ---------------------------- */
-
-  var pageLinks = document.querySelector('.page-links');
-  var expander = document.querySelector('.page-links_item--toggle button');
-  expander.addEventListener('click', function () {
-    pageLinks.classList.add('is-expanded');
-  });
-
-  /* ----------------------------- search --------------------------------- */
-
-  var search = document.querySelector('.global-search');
-  var field = search.querySelector('.global-search_field');
-  var clearBtn = search.querySelector('.global-search_clear');
-
-  field.addEventListener('focus', function () { search.classList.add('is-focused'); });
-  field.addEventListener('blur', function () {
-    if (!field.value) search.classList.remove('is-focused');
-  });
-  field.addEventListener('input', function () {
-    search.classList.toggle('has-value', !!field.value);
-    clearBtn.hidden = !field.value;
-  });
-  clearBtn.addEventListener('click', function () {
-    field.value = '';
-    field.dispatchEvent(new Event('input'));
-    field.focus();
-  });
+  /* chip nav and search were removed — nothing to wire */
 
   /* --------------------------- custom cursor ---------------------------- */
 

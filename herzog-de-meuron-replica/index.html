@@ -67,50 +67,6 @@
 
 <main class="site-main">
 
-  <!-- Chip navigation -->
-  <section class="module module-page-links" aria-label="Sections">
-    <ul class="page-links">
-      <li class="page-links_item"><a class="btn" data-edit href="#">News</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Projects</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Practice</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Exhibitions</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Monographs</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Writings</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Lectures &amp; Talks</a></li>
-      <li class="page-links_item"><a class="btn" data-edit href="#">Kabinett</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Sustainabil&shy;ity</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Sport</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Design Technologies</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Academy</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Interiors</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Objects</a></li>
-      <li class="page-links_item"><a class="btn" data-style="secondary" data-edit href="#">Art Spaces</a></li>
-      <li class="page-links_item page-links_item--hidden"><a class="btn" data-style="secondary" data-edit href="#">Hidden Link One</a></li>
-      <li class="page-links_item page-links_item--hidden"><a class="btn" data-style="secondary" data-edit href="#">Hidden Link Two</a></li>
-      <li class="page-links_item page-links_item--hidden"><a class="btn" data-style="secondary" data-edit href="#">Hidden Link Three</a></li>
-      <li class="page-links_item page-links_item--toggle">
-        <button class="btn" data-style="secondary" type="button" aria-label="Show more sections">&hellip;</button>
-      </li>
-    </ul>
-  </section>
-
-  <!-- Global search -->
-  <section class="module module-global-search" aria-label="Search">
-    <div class="global-search">
-      <div class="global-search_input is-h1">
-        <button class="global-search_clear" type="button" aria-label="Clear search" hidden>&times;</button>
-        <label class="global-search_sizer">
-          <span class="sr-only">Search</span>
-          <input class="global-search_field" type="search" autocomplete="off">
-        </label>
-        <div class="global-search_placeholder" aria-hidden="true">
-          <svg class="global-search_arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          <span class="js-words" data-edit>Search for something...</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Large teasers -->
   <section class="module module-large-teasers" aria-label="Featured">
 
@@ -173,12 +129,6 @@
 
   </section>
 
-  <!-- Feed grid -->
-  <section class="module module-feed" aria-label="Latest">
-    <ul class="feed_items" id="feed"></ul>
-    <div class="feed_sentinel" aria-hidden="true"></div>
-  </section>
-
 
   <!-- Project detail view (opened from any card; replica-only routing) -->
   <section class="module project-detail" id="project-detail" hidden>
@@ -222,6 +172,10 @@
         <div><dt data-detail-field="f4l">Location</dt><dd data-detail-field="f4v">Location placeholder</dd></div>
         <div><dt data-detail-field="f5l">Program</dt><dd data-detail-field="f5v">Program placeholder</dd></div>
       </dl>
+      <section class="project-detail_more" aria-label="More projects">
+        <h3 class="project-detail_more_heading">More projects</h3>
+        <div class="project-detail_more_grid" id="more-projects-grid"></div>
+      </section>
       <p class="project-detail_back project-detail_back--bottom"><a class="btn no-underline" href="#">&larr; Back</a></p>
     </div>
   </section>
