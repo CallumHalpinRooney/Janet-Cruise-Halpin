@@ -100,8 +100,23 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
   padding:20px var(--pad);
-  mix-blend-mode:difference;color:#fff;
+  color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.5), 0 1px 12px rgba(0,0,0,.3);
   transition:padding .4s var(--ease);
+}
+/* Persistent scrim behind the brand/menu so they stay legible over any
+   image, video or light section scrolling beneath the fixed nav —
+   mix-blend-mode alone breaks whenever the layer behind gets its own
+   stacking context (e.g. an animated/transformed hero image). */
+.nav::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:100%;
+  min-height:96px;
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 60%,rgba(0,0,0,0) 100%);
+  z-index:-1;
+  pointer-events:none;
 }
 .nav a{color:#fff}
 .nav__brand{
