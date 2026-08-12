@@ -59,13 +59,13 @@ const workCard = (work, { eager = false, underCaption = false } = {}) => {
   const a = document.createElement('a');
   a.className = 'work-card reveal';
   a.href = `${BASE}work/?w=${encodeURIComponent(work.slug)}`;
-  a.setAttribute('aria-label', `${work.title} — view artwork`);
+  a.setAttribute('aria-label', `${work.title}, view artwork`);
 
   const ratio = (work.h / work.w * 100).toFixed(3);
   a.innerHTML = `
     <figure>
       <div style="position:relative;width:100%;padding-top:${ratio}%">
-        <img class="artwork" src="${BASE}${work.image}" alt="${escapeHtml(work.title)} — ${COLLECTIONS[work.collection]} by Phil McDarby"
+        <img class="artwork" src="${BASE}${work.image}" alt="${escapeHtml(work.title)}, ${COLLECTIONS[work.collection]} by Phil McDarby"
              width="${work.w}" height="${work.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"
              style="position:absolute;inset:0">
       </div>
@@ -95,10 +95,10 @@ function justifiedCard(work) {
   const a = document.createElement('a');
   a.className = 'jcell';
   a.href = `${BASE}work/?w=${encodeURIComponent(work.slug)}`;
-  a.setAttribute('aria-label', `${work.title} — view artwork`);
+  a.setAttribute('aria-label', `${work.title}, view artwork`);
   a.innerHTML = `
     <img class="artwork" src="${BASE}${work.image}"
-         alt="${escapeHtml(work.title)} — ${COLLECTIONS[work.collection]} by Phil McDarby"
+         alt="${escapeHtml(work.title)}, ${COLLECTIONS[work.collection]} by Phil McDarby"
          width="${work.w}" height="${work.h}" loading="lazy" decoding="async">
     <figcaption aria-hidden="true">
       <span class="jt">${escapeHtml(work.title)}</span>
@@ -245,8 +245,8 @@ const enquiryModal = (() => {
               <label for="enq-framing">Framing</label>
               <select id="enq-framing" name="framing">
                 <option>Not sure yet</option>
-                <option>Yes — framed</option>
-                <option>No — print only</option>
+                <option>Yes, framed</option>
+                <option>No, print only</option>
               </select>
             </div>
           </div>
@@ -350,7 +350,7 @@ const enquiryModal = (() => {
       success.focus();
       form.reset();
     } catch (_) {
-      err.textContent = 'Something went wrong sending your enquiry — please try again in a moment.';
+      err.textContent = 'Something went wrong sending your enquiry. Please try again in a moment.';
       err.classList.add('show');
     } finally {
       btn.disabled = false;
