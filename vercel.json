@@ -3,6 +3,14 @@
   "rewrites": [
     { "source": "/.netlify/functions/:fn", "destination": "/api/:fn" }
   ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "janet-cruise-halpin-xpgs.vercel.app" }],
+      "destination": "https://www.janetcruisehalpin.ie/",
+      "permanent": true
+    }
+  ],
   "crons": [
     { "path": "/api/keep-alive", "schedule": "0 8 * * *" }
   ],
