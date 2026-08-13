@@ -70,15 +70,8 @@
 @media (min-width: 1800px) {
   :root { --gap: 3rem; }
 }
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--background-dark);
-    --color: var(--color-dark);
-    --transparent-low: var(--transparent-dark-low);
-    --transparent-high: var(--transparent-dark-high);
-    --color-gray: var(--color-dark-gray);
-  }
-}
+/* Locked to the light/terracotta palette regardless of viewer theme —
+   this is the site's one deliberate visual identity, not a light/dark pair. */
 
 /* --- reset ------------------------------------------------------------- */
 
@@ -416,11 +409,7 @@ body.navigation-open .navigation_toggle_label--close { display: inline; }
   padding: 0 1em;
   user-select: none;
 }
-@media screen and (prefers-color-scheme: dark) {
-  .media-box_media { background: #2a2a2a; }
-  .media-box_media--secondary { background: #383838; }
-  .ph-label { color: #999; }
-}
+/* placeholder tiles stay on the light palette too, see note above */
 
 /* --- cards (shared teaser/feed anatomy) --------------------------------- */
 
